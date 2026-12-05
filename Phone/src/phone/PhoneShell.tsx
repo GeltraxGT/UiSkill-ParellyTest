@@ -22,7 +22,7 @@ export function PhoneShell({ children }: { children: ReactNode }) {
   }, [])
 
   return (
-    <div className="phone" role="img" aria-label="iPhone 13 Pro showing the Aqua water bottle shop">
+    <div className="phone">
       <img className="phone-frame" src="/phone/iphone-frame.png" alt="" aria-hidden="true" />
       <div className="phone-screen" ref={screenRef}>
         <div className="phone-screen-inner" style={{ transform: `scale(${scale})` }}>

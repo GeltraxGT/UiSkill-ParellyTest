@@ -13,8 +13,14 @@ function Shell() {
   const { count } = useCart()
   const go = (next: Screen) => setScreen(next)
 
-  const tab: 'home' | 'catalog' | 'cart' =
-    screen.name === 'home' ? 'home' : screen.name === 'catalog' ? 'catalog' : 'cart'
+  const tab: 'home' | 'catalog' | 'cart' | null =
+    screen.name === 'home'
+      ? 'home'
+      : screen.name === 'catalog'
+        ? 'catalog'
+        : screen.name === 'cart' || screen.name === 'checkout'
+          ? 'cart'
+          : null
 
   return (
     <div className="stage">

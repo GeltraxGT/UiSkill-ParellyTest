@@ -24,9 +24,11 @@ export function BottleArt({ product, size = 180 }: { product: Product; size?: nu
       <div className="bottle-neck" style={{ width: Math.round(w * 0.42), height: Math.round(size * 0.04) }} />
       <div className="bottle-body" style={style}>
         <div className="bottle-shine" />
-        <div className="bottle-label">
-          <span>{product.name}</span>
-        </div>
+        {size >= 150 ? (
+          <div className="bottle-label">
+            <span style={{ fontSize: 9 }}>{product.name}</span>
+          </div>
+        ) : null}
       </div>
     </div>
   )

@@ -1,0 +1,399 @@
+/* Home screen — Aqua water bottle shop. 390px wide, scrolls inside the phone. */
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 24px;
+  background: var(--paper);
+}
+
+/* Sticky header: wordmark left, search and cart right. */
+.home-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-icon-btn:active {
+  transform: scale(0.96);
+}
+
+.home-icon-btn:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+.home-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+
+/* Hero: featured bottle on a flat aqua tint, one primary CTA. */
+.home-hero {
+  margin: 4px 16px 0;
+  padding: 24px 20px;
+  background: #ecfeff;
+  border-radius: 24px;
+  text-align: center;
+  animation: home-in 250ms var(--ease-out) both;
+}
+
+.home-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aqua-deep);
+}
+
+.home-hero-art {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0 4px;
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.home-lede {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #595959;
+}
+
+.home-hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.home-secondary {
+  height: 48px;
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-secondary:active {
+  transform: scale(0.97);
+  background-color: #f5f5f4;
+}
+
+.home-secondary:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+/* Category chips: horizontal scroll, one tap goes to catalog. */
+.home-cats {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 16px;
+  scrollbar-width: none;
+  animation: home-in 250ms var(--ease-out) 60ms both;
+}
+
+.home-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.home-chip {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.home-chip:active {
+  transform: scale(0.96);
+}
+
+.home-chip:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+.home-chip--active {
+  background: var(--aqua-deep);
+  border-color: var(--aqua-deep);
+  color: #fff;
+}
+
+/* Section titles: Title 2, 22px. */
+.home-featured {
+  animation: home-in 250ms var(--ease-out) 120ms both;
+}
+
+.home-best {
+  animation: home-in 250ms var(--ease-out) 180ms both;
+}
+
+.home-featured h2,
+.home-best h2 {
+  margin: 0 0 12px;
+  padding: 0 16px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+/* Featured: horizontal snap row of product cards. */
+.home-featured-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 16px 8px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.home-featured-row::-webkit-scrollbar {
+  display: none;
+}
+
+.home-card {
+  flex: none;
+  width: 172px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 12px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out);
+}
+
+.home-card:active {
+  transform: scale(0.97);
+}
+
+.home-card:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+}
+
+.home-card-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.home-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #595959;
+}
+
+.home-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Bestsellers: grouped list rows with a quick-add button. */
+.home-best ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px 8px 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.home-row-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-row-info:focus-visible {
+  outline: 2px solid var(--aqua-deep);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.home-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.home-row-name {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.home-row-sub {
+  font-size: 13px;
+  color: #595959;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #595959;
+}
+
+.home-add {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--aqua-deep);
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-add:active {
+  transform: scale(0.94);
+}
+
+.home-add:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.home-add--added {
+  background: #15803d;
+}
+
+/* Promo banner: flat aqua tint, one line. */
+.home-promo {
+  margin: 0 16px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ecfeff;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aqua-deep);
+  animation: home-in 250ms var(--ease-out) 240ms both;
+}
+
+@keyframes home-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
