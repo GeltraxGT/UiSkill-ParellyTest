@@ -1,0 +1,105 @@
+.an-wrap { display: grid; gap: 16px; }
+
+.an-gate { font-size: 14px; line-height: 1.6; color: #444; margin: 0; }
+
+.an-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+.an-button {
+  font: inherit;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.an-button:active { transform: scale(0.97); }
+
+.an-toggle { display: inline-flex; align-items: center; gap: 8px; }
+.an-toggle-label { font-size: 13px; color: #666; }
+
+.an-toggle-button {
+  font: inherit;
+  font-size: 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
+}
+
+.an-toggle-button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.an-toggle-button:active { transform: scale(0.97); }
+
+.an-hero {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 32px 24px;
+  background: #fff;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.an-hero h3 { font-size: 32px; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+.an-hero p { font-size: 16px; line-height: 1.6; color: #444; margin: 0; max-width: 560px; }
+
+.an-cta {
+  font: inherit;
+  margin-top: 4px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out);
+}
+
+.an-cta:active { transform: scale(0.97); }
+
+@media (hover: hover) and (pointer: fine) {
+  .an-button:hover, .an-toggle-button:hover, .an-cta:hover { transform: scale(1.02); }
+}
+
+/* Entrance: transform and opacity only, from scale 0.95 + opacity 0.
+   CSS animation, not a transition: predetermined motion that stays smooth
+   while the page is busy. Duration and delay come from inline styles, which
+   read the ELEMENTS table in Showcase.tsx. */
+.an-item {
+  opacity: 0;
+  transform: translateY(8px) scale(0.95);
+  animation-name: an-enter;
+  animation-timing-function: var(--ease-out);
+  /* backwards only: holds the start state during the stagger delay, then
+     releases to the element's natural styles, so :active press states
+     still work after the entrance ends. */
+  animation-fill-mode: backwards;
+}
+
+.an-hero[data-curve="ease-in-out"] .an-item {
+  animation-timing-function: var(--ease-in-out);
+}
+
+@keyframes an-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.an-table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.an-table caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+.an-table th, .an-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+.an-table th { background: #f7f5f0; }
+.an-table code { font-size: 12px; }
+
+.an-note { font-size: 14px; line-height: 1.6; color: #444; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .an-item { animation: none; opacity: 1; transform: none; }
+}
