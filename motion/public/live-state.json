@@ -101,10 +101,16 @@
       "agent": "Motion D",
       "text": "Colosseum zoom done",
       "kind": "done"
+    },
+    {
+      "agent": "Jelly",
+      "kind": "done",
+      "text": "Checker green — all 4 pieces pass. Final push next.",
+      "time": "15:07"
     }
   ],
-  "note": "4 motion builders working in parallel.",
-  "status": "building",
-  "updatedAt": "2026-12-05T09:33:13.768Z",
-  "version": 14
+  "note": "Build complete. All 4 motion pieces live.",
+  "status": "done",
+  "updatedAt": "2026-12-05T09:36:47.606Z",
+  "version": 15
 }
