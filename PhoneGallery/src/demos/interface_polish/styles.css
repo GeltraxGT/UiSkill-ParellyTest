@@ -1,0 +1,166 @@
+/* interface_polish — polish you can feel.
+ * Elevation is layered transparent shadow, never border plus shadow.
+ * Outer radius = inner radius + padding: 28 = 16 + 12. */
+
+.ip-demo {
+  background: #f5f5f4;
+  color: #171717;
+  padding: 16px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ip-demo > * {
+  animation: ip-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.ip-demo > *:nth-child(1) { animation-delay: 0ms; }
+.ip-demo > *:nth-child(2) { animation-delay: 50ms; }
+.ip-demo > *:nth-child(3) { animation-delay: 100ms; }
+
+@keyframes ip-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.ip-word {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.ip-iconbtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: #171717;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.ip-iconbtn:active { transform: scale(0.96); }
+.ip-iconbtn:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
+
+/* One card, no border: elevation is shadow alone */
+.ip-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 28px 24px 24px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 8px 24px rgb(0 0 0 / 0.07),
+    0 24px 48px rgb(0 0 0 / 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ip-art {
+  margin-bottom: 20px;
+}
+
+.ip-name {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 0 0 8px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.ip-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #171717;
+  margin: 0 0 12px;
+}
+.ip-rating svg { color: #b45309; }
+.ip-reviews { font-weight: 400; color: #595959; }
+
+/* Tabular numerals so the price never shifts layout */
+.ip-price {
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.ip-price s {
+  font-size: 17px;
+  font-weight: 400;
+  color: #737373;
+}
+
+.ip-colors {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.ip-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  padding: 6px;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+.ip-swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #155e75, inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+.ip-swatch:active { transform: scale(0.96); }
+.ip-swatch:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
+
+.ip-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.22);
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+.ip-cta:active { transform: scale(0.96); }
+.ip-cta:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
+
+.ip-ship {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #595959;
+  margin: 20px 0 0;
+}

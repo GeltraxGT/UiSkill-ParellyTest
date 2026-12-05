@@ -1,0 +1,198 @@
+/* designer-skills — a token system, applied.
+ * Tiers per design-token: global raw values, semantic aliases, component
+ * tokens. Nothing below references a raw value. */
+
+.ds-demo {
+  /* Global: teal tonal scale + neutrals (color-system) */
+  --ds-teal-50: #f0fdfa;
+  --ds-teal-100: #ccfbf1;
+  --ds-teal-500: #14b8a6;
+  --ds-teal-700: #0f766e;
+  --ds-teal-900: #134e4a;
+  --ds-neutral-0: #fffdf8;
+  --ds-neutral-500: #737373;
+  --ds-neutral-700: #404040;
+  --ds-neutral-900: #171717;
+  --ds-line: #e5e5e5;
+
+  /* Alias: semantic roles */
+  --ds-surface: var(--ds-neutral-0);
+  --ds-surface-tint: var(--ds-teal-50);
+  --ds-text: var(--ds-neutral-900);
+  --ds-text-secondary: var(--ds-neutral-700);
+  --ds-text-tertiary: var(--ds-neutral-500);
+  --ds-action: var(--ds-teal-700);
+  --ds-border: var(--ds-line);
+
+  /* Component tokens */
+  --ds-cta-bg: var(--ds-action);
+  --ds-cta-text: #ffffff;
+  --ds-grid-margin: 16px;
+  --ds-gap-group: 8px;
+  --ds-gap-section: 32px;
+
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  padding: 16px var(--ds-grid-margin) 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.ds-demo > * {
+  animation: ds-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.ds-demo > *:nth-child(1) { animation-delay: 0ms; }
+.ds-demo > *:nth-child(2) { animation-delay: 40ms; }
+.ds-demo > *:nth-child(3) { animation-delay: 80ms; }
+.ds-demo > *:nth-child(4) { animation-delay: 120ms; }
+.ds-demo > *:nth-child(5) { animation-delay: 160ms; }
+.ds-demo > *:nth-child(6) { animation-delay: 200ms; }
+.ds-demo > *:nth-child(7) { animation-delay: 240ms; }
+.ds-demo > *:nth-child(8) { animation-delay: 280ms; }
+.ds-demo > *:nth-child(9) { animation-delay: 320ms; }
+
+@keyframes ds-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ds-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.ds-word {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.ds-iconbtn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--ds-text);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.ds-iconbtn:active { transform: scale(0.96); }
+.ds-iconbtn:focus-visible { outline: 2px solid var(--ds-action); outline-offset: 2px; }
+
+/* 4-column grid: bottle spans all four, centered (layout-grid) */
+.ds-hero {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  background: var(--ds-surface-tint);
+  border-radius: 16px;
+  padding: 32px 0 24px;
+  margin-bottom: var(--ds-gap-section);
+}
+.ds-hero .bottle-art { grid-column: 1 / -1; justify-self: center; }
+
+/* Type scale, ratio 1.25: 40 / 32 / 16 / 14 / 12 (typography-scale) */
+.ds-name {
+  font-size: 40px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  margin: 0 0 var(--ds-gap-group);
+}
+
+.ds-tag {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ds-text-secondary);
+  margin: 0 0 16px;
+}
+
+.ds-price {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.ds-price s {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ds-text-tertiary);
+}
+.ds-save {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ds-action);
+}
+
+.ds-blurb {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ds-text-secondary);
+  margin: 0 0 var(--ds-gap-section);
+}
+
+/* Proximity: label 4px above value, rows 16px apart, sections 32px apart */
+.ds-specs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 0 0 var(--ds-gap-section);
+}
+.ds-spec { grid-column: span 1; }
+.ds-spec:first-child { grid-column: span 2; }
+.ds-spec dt {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ds-text-tertiary);
+  margin: 0 0 4px;
+}
+.ds-spec dd {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ds-reviews {
+  font-size: 14px;
+  color: var(--ds-text-secondary);
+  margin: 0 0 24px;
+}
+.ds-reviews svg { color: var(--ds-action); vertical-align: -2px; }
+
+/* Von Restorff: the single filled element on the screen */
+.ds-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: var(--ds-cta-bg);
+  color: var(--ds-cta-text);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+.ds-cta:active { transform: scale(0.97); }
+.ds-cta:focus-visible { outline: 2px solid var(--ds-teal-900); outline-offset: 2px; }
+
+.ds-ship {
+  font-size: 14px;
+  text-align: center;
+  color: var(--ds-text-tertiary);
+  margin: 16px 0 0;
+}
