@@ -1,0 +1,129 @@
+/* local-panelui (web) — semantic tokens, one colour system. Colour is a
+   role, never a value. Lead with a frame: a muted band with a title round
+   an inner bordered card. */
+.pnl {
+  --pn-background: #fffdf8;
+  --pn-muted: #f5f5f4;
+  --pn-border: #e5e5e5;
+  --pn-foreground: #171717;
+  --pn-muted-fg: #595959;
+  --pn-primary: #155e75;
+  --pn-primary-fg: #ffffff;
+  --pn-success: #15803d;
+  --pn-success-bg: #dcfce7;
+  --pn-success-fg: #166534;
+  padding: 24px 20px 32px;
+  background: var(--pn-background);
+  color: var(--pn-foreground);
+}
+
+.pnl-enter { animation: pnl-in 250ms ease-out both; }
+@keyframes pnl-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* The frame: muted band with a title, round the inner bordered card. */
+.pnl-frame {
+  background: var(--pn-muted);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pnl-frame-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pn-muted-fg);
+}
+
+/* ---- Card ---- */
+.pnl-card {
+  background: #ffffff;
+  border: 1px solid var(--pn-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pnl-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 20px 0;
+}
+.pnl-card-title { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.pnl-card-desc { margin: 4px 0 0; font-size: 14px; color: var(--pn-muted-fg); }
+.pnl-card-action { flex: none; padding-top: 2px; }
+.pnl-card-content { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+.pnl-card-footer {
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--pn-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pnl-art { display: flex; justify-content: center; padding: 8px 0; }
+
+/* ---- Product info rows: ordinary rows, price first, then rating. ---- */
+.pnl-info { display: flex; flex-direction: column; border-top: 1px solid var(--pn-border); border-bottom: 1px solid var(--pn-border); padding: 4px 0; }
+.pnl-info-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 0; font-size: 15px; }
+.pnl-info-row + .pnl-info-row { border-top: 1px solid var(--pn-border); }
+.pnl-info-row > span:first-child { color: var(--pn-muted-fg); }
+.pnl-info-row strong { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pnl-info-row strong s { font-size: 14px; font-weight: 400; color: var(--pn-muted-fg); margin-left: 8px; }
+.pnl-info-unit { font-size: 15px; font-weight: 400; color: var(--pn-muted-fg); }
+.pnl-info-sub { font-size: 13px; color: var(--pn-muted-fg); }
+
+.pnl-blurb { margin: 0; font-size: 15px; line-height: 1.55; color: var(--pn-muted-fg); }
+
+/* ---- Button: default is the one action a view is for. ---- */
+.pnl-button {
+  height: 52px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 140ms ease-out, background-color 140ms ease-out, opacity 140ms ease-out;
+}
+.pnl-button:active { transform: scale(0.97); }
+.pnl-button:disabled { cursor: default; }
+.pnl-button--primary { background: var(--pn-primary); color: var(--pn-primary-fg); }
+.pnl-button--success { background: var(--pn-success); color: #ffffff; }
+.pnl-button-icon { display: inline-flex; flex: none; }
+.pnl-button-icon svg { display: block; }
+.pnl-spin { animation: pnl-spin 900ms linear infinite; }
+@keyframes pnl-spin { to { transform: rotate(360deg); } }
+
+.pnl-foot-note { margin: 0; text-align: center; font-size: 13px; color: var(--pn-muted-fg); }
+
+/* ---- Badge: tinted in its theme colour, dot for a changing state. ---- */
+.pnl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pnl-badge--success { background: var(--pn-success-bg); color: var(--pn-success-fg); }
+.pnl-badge--info { background: #e0f2fe; color: #075985; }
+.pnl-badge--warning { background: #fef3c7; color: #92400e; }
+.pnl-badge--destructive { background: #fee2e2; color: #991b1b; }
+.pnl-badge-dot { width: 7px; height: 7px; border-radius: 999px; background: currentColor; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pnl-enter { animation: none; }
+  .pnl-spin { animation: none; }
+}

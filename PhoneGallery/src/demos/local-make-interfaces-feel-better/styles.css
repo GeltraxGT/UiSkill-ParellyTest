@@ -1,0 +1,170 @@
+/* local-make-interfaces-feel-better — polish details that compound.
+   8pt rhythm, concentric radii, layered shadows for elevation, tabular
+   numbers, 0.96 press, ~100ms staggered entrance. */
+.mif {
+  padding: 24px 20px 32px;
+  background: #fffdf8;
+  color: #171717;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mif-enter { animation: mif-in 250ms ease-out both; }
+@keyframes mif-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.mif-title {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.mif-rating {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #595959;
+}
+.mif-rating svg { color: #b45309; flex: none; }
+
+.mif-tabular { font-variant-numeric: tabular-nums; }
+
+/* Concentric radii: outer 28px = inner panel 20px + 8px padding. */
+.mif-hero {
+  background: #e0f2f7;
+  border-radius: 28px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mif-hero .bottle-art {
+  background: #fffdf8;
+  border-radius: 20px;
+  padding: 24px 0 16px;
+  width: 100%;
+}
+
+.mif-blurb {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #404040;
+  text-wrap: pretty;
+}
+
+.mif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.mif-label { font-size: 15px; font-weight: 600; }
+
+.mif-swatches { display: flex; gap: 8px; }
+.mif-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  padding: 0;
+  transition: transform 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.mif-swatch:active { transform: scale(0.96); }
+.mif-swatch--on {
+  border-color: #fffdf8;
+  box-shadow: 0 0 0 2px #171717;
+}
+
+.mif-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 4px;
+}
+.mif-step {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #171717;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+.mif-step:disabled { opacity: 0.4; cursor: default; }
+.mif-step:not(:disabled):active { transform: scale(0.96); }
+.mif-step:not(:disabled):hover { background: #f5f5f4; }
+.mif-qty { min-width: 32px; text-align: center; font-size: 17px; font-weight: 700; }
+
+.mif-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+.mif-price {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.mif-price s { font-size: 17px; font-weight: 400; color: #737373; }
+
+/* Shadows for elevation, not a border. Layered transparent shadow. */
+.mif-cta {
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  background: #171717;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 140ms ease-out, background-color 140ms ease-out, box-shadow 140ms ease-out;
+}
+.mif-cta:active { transform: scale(0.96); }
+.mif-cta--added { background: #15803d; }
+
+.mif-spec {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #595959;
+}
+.mif-spec svg { color: #155e75; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mif-enter { animation: none; }
+}
