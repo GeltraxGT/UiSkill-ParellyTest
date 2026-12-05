@@ -1,16 +1,6 @@
 {
   "agents": [
     {
-      "id": "builder-b",
-      "name": "Builder B",
-      "color": "#16a34a",
-      "x": 0.5,
-      "y": 0.55,
-      "task": "Gallery done",
-      "next": "Checker review",
-      "phase": "done"
-    },
-    {
       "id": "builder-a",
       "name": "Builder A",
       "color": "#2563eb",
@@ -39,10 +29,20 @@
       "task": "Components done",
       "next": "Checker review",
       "phase": "done"
+    },
+    {
+      "id": "builder-b",
+      "name": "Builder B",
+      "color": "#16a34a",
+      "x": 0.5,
+      "y": 0.55,
+      "task": "Gallery contrast fixed",
+      "next": "Checker re-check",
+      "phase": "done"
     }
   ],
-  "note": "Blank page. Waiting for the user to say start.",
-  "status": "building",
-  "updatedAt": "2026-12-05T07:31:40.985Z",
-  "version": 17
+  "note": "Build complete. All 4 sections live.",
+  "status": "done",
+  "updatedAt": "2026-12-05T07:37:01.279Z",
+  "version": 19
 }
