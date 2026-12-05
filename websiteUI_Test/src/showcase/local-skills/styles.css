@@ -1,0 +1,342 @@
+.ls {
+  --ls-bg: #fffdf8;
+  --ls-surface: #ffffff;
+  --ls-text: #171717;
+  --ls-text-secondary: #525252;
+  --ls-accent-solid: #1d4ed8;
+  --ls-accent-text: #1d4ed8;
+  --ls-success: #166534;
+  --ls-danger: #b91c1c;
+  --ls-border: #e5e5e5;
+  --ls-border-strong: #737373;
+  --ls-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background-color: var(--ls-bg);
+  color: var(--ls-text);
+}
+
+.ls-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+}
+
+.ls-block h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.ls-measure {
+  max-width: 65ch;
+}
+
+.ls-t-display {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ls-t-heading {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.ls-t-sub {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.ls-t-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.ls-t-caption {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.ls-t-label {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ls-type-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ls-type-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-block-end: 16px;
+  border-block-end: 1px solid var(--ls-border);
+  min-width: 0;
+}
+
+.ls-spec {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ls-text-secondary);
+}
+
+.ls-space-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ls-space-bar {
+  display: block;
+  background-color: var(--ls-surface);
+  border: 1px solid var(--ls-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ls-space-8 {
+  margin-inline-start: 0;
+}
+
+.ls-space-16 {
+  margin-inline-start: 16px;
+}
+
+.ls-space-32 {
+  margin-inline-start: 32px;
+}
+
+.ls-density {
+  display: flex;
+  gap: 8px;
+}
+
+.ls-toggle {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: 8px 16px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--ls-border-strong);
+  background-color: var(--ls-surface);
+  color: var(--ls-text);
+  cursor: pointer;
+  transition-property: transform, background-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.ls-toggle[aria-pressed="true"] {
+  background-color: var(--ls-accent-solid);
+  border-color: var(--ls-accent-solid);
+  color: #ffffff;
+}
+
+.ls-dense {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ls-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.ls-swatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.ls-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ls-swatch-chip {
+  display: block;
+  height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--ls-border);
+}
+
+.ls-swatch-name {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.ls-swatch-role {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ls-text-secondary);
+}
+
+.ls-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+}
+
+.ls-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ls-field label {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.ls-hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ls-text-secondary);
+  margin: 0;
+}
+
+.ls-field input {
+  font-size: 1rem;
+  line-height: 1.5;
+  padding: 12px;
+  min-height: 48px;
+  border-radius: 8px;
+  border: 1px solid var(--ls-border-strong);
+  background-color: var(--ls-surface);
+  color: var(--ls-text);
+}
+
+.ls-field input[aria-invalid="true"] {
+  border-color: var(--ls-danger);
+  border-width: 2px;
+}
+
+.ls-error {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ls-danger);
+  margin: 0;
+}
+
+.ls-btn-primary {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 12px 24px;
+  min-height: 48px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background-color: var(--ls-accent-solid);
+  color: #ffffff;
+  cursor: pointer;
+  align-self: flex-start;
+  transition-property: transform, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.ls-text-button {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  padding: 4px 8px;
+  min-height: 32px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--ls-accent-text);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition-property: transform, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+.ls-status {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ls-success);
+  min-height: 1.5em;
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .ls-toggle:hover,
+  .ls-btn-primary:hover,
+  .ls-text-button:hover {
+    transform: scale(1.02);
+  }
+}
+
+.ls-toggle:not(:disabled):active,
+.ls-btn-primary:not(:disabled):active,
+.ls-text-button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.ls-toggle:focus-visible,
+.ls-btn-primary:focus-visible,
+.ls-text-button:focus-visible,
+.ls-field input:focus-visible {
+  outline: 2px solid var(--ls-accent-solid);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ls-enter {
+    animation-name: ls-enter;
+    animation-duration: 300ms;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+  }
+
+  @keyframes ls-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

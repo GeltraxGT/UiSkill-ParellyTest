@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ink: #171717;
+  --paper: #fffdf8;
+  --line: #e5e5e5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: system-ui, -apple-system, sans-serif; }
+.page { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+.hero h1 { font-size: 44px; line-height: 1.05; margin: 8px 0; letter-spacing: -0.02em; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; margin: 0; }
+.lede { font-size: 18px; line-height: 1.6; max-width: 640px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; }
+.nav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.section { border-top: 1px solid var(--line); padding: 32px 0; }
+.section h2 { font-size: 28px; margin: 0 0 4px; }
+.skill-name { font-family: ui-monospace, monospace; font-size: 13px; color: #666; margin: 0 0 12px; }
+.best { font-size: 14px; color: #444; }
+.status { font-size: 14px; color: #888; }
+.footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13px; color: #666; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
