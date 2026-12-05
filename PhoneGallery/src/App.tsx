@@ -60,6 +60,7 @@ export default function App() {
           The same Aqua bottle, designed 21 different ways. Each phone shows one parent skill's take on a
           product screen, clarified with impeccable. Scroll, compare, and see which language speaks to you.
         </p>
+        <a className="gallery-link" href="http://localhost:5173">Back to the Aqua shop →</a>
       </header>
       <main className="gallery-grid">
         {SKILLS.map((skill) => {

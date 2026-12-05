@@ -26,6 +26,12 @@ export function GalleryPhone({ children, label }: { children: ReactNode; label: 
       <img className="phone-frame" src="/phone/iphone-frame.png" alt="" aria-hidden="true" />
       <div className="phone-screen" ref={screenRef}>
         <div className="phone-screen-inner" style={{ transform: `scale(${scale})` }}>
+          {/* Punch-hole camera, re-drawn on top of the screen so it is not
+              hidden behind the demos. Measured from the frame PNG: the real
+              lens is a ~30px circle centred at image (367, 100), which maps
+              to logical (138, 14.5) inside the 390x844 screen. It is NOT
+              centred: the lens sits left of the speaker slot. */}
+          <div className="phone-camera" aria-hidden="true" />
           <div className="ios-status" aria-hidden="true">
             <span>9:41</span>
             <span className="ios-icons">
