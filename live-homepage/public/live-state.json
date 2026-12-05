@@ -1,1 +1,48 @@
-{"agents":[],"note":"Blank page. Waiting for the user to say start.","status":"waiting","updatedAt":"2026-12-05T07:25:00Z","version":1}
+{
+  "agents": [
+    {
+      "id": "builder-a",
+      "name": "Builder A",
+      "color": "#2563eb",
+      "x": 0.5,
+      "y": 0.18,
+      "task": "Starting the hero",
+      "next": "Lay out the headline",
+      "phase": "moving"
+    },
+    {
+      "id": "builder-b",
+      "name": "Builder B",
+      "color": "#16a34a",
+      "x": 0.5,
+      "y": 0.55,
+      "task": "Starting the gallery",
+      "next": "Lay out the three image cards",
+      "phase": "moving"
+    },
+    {
+      "id": "builder-c",
+      "name": "Builder C",
+      "color": "#9333ea",
+      "x": 0.5,
+      "y": 0.08,
+      "task": "Starting the navigation",
+      "next": "Build the glass nav bar",
+      "phase": "moving"
+    },
+    {
+      "id": "builder-d",
+      "name": "Builder D",
+      "color": "#ea580c",
+      "x": 0.5,
+      "y": 0.82,
+      "task": "Starting the components",
+      "next": "Copy the OpenSourceUI pieces",
+      "phase": "moving"
+    }
+  ],
+  "note": "Blank page. Waiting for the user to say start.",
+  "status": "building",
+  "updatedAt": "2026-12-05T07:29:58.760Z",
+  "version": 5
+}
