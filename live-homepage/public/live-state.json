@@ -1,48 +1,130 @@
 {
   "agents": [
     {
+      "color": "#2563eb",
       "id": "builder-a",
       "name": "Builder A",
-      "color": "#2563eb",
-      "x": 0.5,
-      "y": 0.18,
-      "task": "Hero done",
       "next": "Checker review",
-      "phase": "done"
+      "phase": "done",
+      "task": "Hero done",
+      "x": 0.5,
+      "y": 0.18
     },
     {
+      "color": "#9333ea",
       "id": "builder-c",
       "name": "Builder C",
-      "color": "#9333ea",
-      "x": 0.5,
-      "y": 0.08,
-      "task": "Nav and stories done",
       "next": "Checker review",
-      "phase": "done"
+      "phase": "done",
+      "task": "Nav and stories done",
+      "x": 0.5,
+      "y": 0.08
     },
     {
+      "color": "#ea580c",
       "id": "builder-d",
       "name": "Builder D",
-      "color": "#ea580c",
-      "x": 0.5,
-      "y": 0.82,
+      "next": "Checker review",
+      "phase": "done",
       "task": "Components done",
+      "x": 0.5,
+      "y": 0.82
+    },
+    {
+      "color": "#16a34a",
+      "id": "builder-b",
+      "name": "Builder B",
+      "next": "Checker re-check",
+      "phase": "done",
+      "task": "Gallery contrast fixed",
+      "x": 0.5,
+      "y": 0.55
+    },
+    {
+      "id": "fix-b",
+      "name": "Fix B",
+      "color": "#d946ef",
+      "x": 0.8,
+      "y": 0.5,
+      "task": "Status UI fixed",
       "next": "Checker review",
       "phase": "done"
     },
     {
-      "id": "builder-b",
-      "name": "Builder B",
-      "color": "#16a34a",
-      "x": 0.5,
-      "y": 0.55,
-      "task": "Gallery contrast fixed",
-      "next": "Checker re-check",
+      "id": "fix-a",
+      "name": "Fix A",
+      "color": "#0ea5e9",
+      "x": 0.2,
+      "y": 0.5,
+      "task": "Watcher fixed",
+      "next": "Checker review",
       "phase": "done"
+    }
+  ],
+  "events": [
+    {
+      "agent": "Jelly",
+      "kind": "info",
+      "text": "Build started — 4 builders working in parallel",
+      "time": "13:00"
+    },
+    {
+      "agent": "Builder A",
+      "kind": "done",
+      "text": "Hero done",
+      "time": "13:03"
+    },
+    {
+      "agent": "Builder B",
+      "kind": "done",
+      "text": "Gallery done",
+      "time": "13:03"
+    },
+    {
+      "agent": "Builder C",
+      "kind": "done",
+      "text": "Nav and stories done",
+      "time": "13:03"
+    },
+    {
+      "agent": "Builder D",
+      "kind": "done",
+      "text": "Components done",
+      "time": "13:03"
+    },
+    {
+      "agent": "Checker",
+      "kind": "issue",
+      "text": "Found 1 issue — gallery grey #a3a3a3 at 2.52:1, below the 4.5:1 minimum",
+      "time": "13:05"
+    },
+    {
+      "agent": "Builder B",
+      "kind": "fix",
+      "text": "Gallery grey changed to #595959 at 7.0:1",
+      "time": "13:05"
+    },
+    {
+      "agent": "Checker",
+      "kind": "done",
+      "text": "Re-check green",
+      "time": "13:06"
+    },
+    {
+      "agent": "Jelly",
+      "kind": "done",
+      "text": "Final push 27d6bc40 — all 4 sections live",
+      "time": "13:07"
+    },
+    {
+      "time": "13:14",
+      "agent": "Fix B",
+      "text": "Status UI fixed — status bar, section chips, staleness warning and build feed live",
+      "kind": "done"
     }
   ],
   "note": "Build complete. All 4 sections live.",
   "status": "done",
-  "updatedAt": "2026-12-05T07:37:01.279Z",
-  "version": 19
+  "updatedAt": "2026-12-05T07:48:15.021Z",
+  "version": 23
 }

@@ -16,10 +16,21 @@ export interface LiveAgent {
 
 export type LiveStatus = 'waiting' | 'building' | 'done'
 
+export type LiveEventKind = 'info' | 'done' | 'issue' | 'fix'
+
+export interface LiveEvent {
+  time: string
+  agent: string
+  text: string
+  kind: LiveEventKind
+}
+
 export interface LiveState {
   version: number
   updatedAt: string
   status: LiveStatus
   note: string
   agents: LiveAgent[]
+  /** Build feed, oldest first. Optional so older state files still parse. */
+  events?: LiveEvent[]
 }

@@ -36,6 +36,28 @@ Then tell Jelly "start". The agents build, push, and your page updates.
 - **No refresh, ever.** File edits hot-reload. Pointer positions are
   interpolated in the browser. The page never reloads.
 
+## If the watcher says skipping pull
+
+The watcher pulls only when your TRACKED files are clean. Untracked
+files never block a pull: `node_modules/`, `dist/`, `package-lock.json`
+and `.DS_Store` are ignored (see `.gitignore`).
+
+If it says "tracked files have local changes", you edited a tracked
+file locally. Either commit it or run `git stash` in the repo root, and
+the next check pulls.
+
+One-time recovery: this fix itself cannot be auto-pulled by the OLD
+watcher, because the old watcher is the broken one. Run once, in the
+repo root:
+
+```bash
+git pull
+cd live-homepage
+npm run dev
+```
+
+That gets the new watcher, and from then on pulls happen on their own.
+
 ## Images
 
 `public/images/` holds the four background pictures for the homepage:
