@@ -1,0 +1,66 @@
+.dt-demo {
+  min-height: 100%;
+  padding: 24px;
+  background: #fffdf8;
+  color: #171717;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.dt-enter { animation: dt-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.dt-enter:nth-child(2) { animation-delay: 80ms; }
+.dt-enter:nth-child(3) { animation-delay: 140ms; }
+.dt-enter:nth-child(4) { animation-delay: 200ms; }
+.dt-enter:nth-child(5) { animation-delay: 260ms; }
+.dt-enter:nth-child(6) { animation-delay: 320ms; }
+.dt-enter:nth-child(7) { animation-delay: 380ms; }
+@keyframes dt-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.dt-headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.dt-fact { font-size: 17px; line-height: 1.5; color: #404040; margin: 12px 0 0; }
+
+.dt-bottle {
+  margin: 24px 0 0;
+  display: flex;
+  justify-content: center;
+}
+
+.dt-price { font-size: 28px; font-weight: 700; margin: 24px 0 0; font-variant-numeric: tabular-nums; }
+.dt-price span { font-size: 15px; font-weight: 400; color: #595959; margin-left: 10px; }
+
+.dt-cta {
+  margin-top: 20px;
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: #155e75;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+.dt-cta:hover { transform: translateY(-2px); background: #0e7490; }
+.dt-cta:active { transform: scale(0.97); }
+.dt-cta:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
+
+.dt-shipping { font-size: 14px; color: #595959; text-align: center; margin: 14px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-enter { animation: none; }
+}

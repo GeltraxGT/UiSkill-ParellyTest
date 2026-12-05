@@ -1,0 +1,133 @@
+.us-demo {
+  min-height: 100%;
+  padding: 20px 24px 28px;
+  background: #fffdf8;
+  color: #171717;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.us-in { animation: us-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.us-in:nth-child(2) { animation-delay: 60ms; }
+.us-in:nth-child(3) { animation-delay: 120ms; }
+.us-in:nth-child(4) { animation-delay: 160ms; }
+.us-in:nth-child(5) { animation-delay: 200ms; }
+.us-in:nth-child(6) { animation-delay: 240ms; }
+.us-in:nth-child(7) { animation-delay: 280ms; }
+.us-in:nth-child(8) { animation-delay: 320ms; }
+@keyframes us-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.us-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+}
+.us-wordmark { font-size: 20px; font-weight: 800; letter-spacing: 0.14em; }
+.us-spec, .us-data, .us-hint {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #595959;
+}
+.us-spec { color: #155e75; }
+
+.us-panel {
+  margin-top: 20px;
+  padding: 24px 0 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.us-data { margin: 0; }
+
+.us-name { font-size: 28px; line-height: 1.15; margin: 20px 0 0; letter-spacing: -0.02em; }
+.us-price { font-size: 22px; font-weight: 700; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.us-price s { font-size: 16px; font-weight: 400; color: #595959; margin-left: 8px; }
+.us-rating { display: flex; align-items: center; gap: 5px; font-size: 14px; color: #595959; margin: 8px 0 0; }
+.us-rating svg { color: #b45309; }
+
+.us-field { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e5e5e5; }
+.us-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+.us-swatches { display: flex; gap: 12px; }
+.us-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: box-shadow 140ms ease-out, transform 140ms ease-out;
+}
+.us-swatch[data-pressed="true"] { box-shadow: 0 0 0 2px #fffdf8, 0 0 0 4px #155e75; }
+.us-swatch:active { transform: scale(0.94); }
+.us-check { color: #fff; display: block; }
+.us-hint { margin: 10px 0 0; }
+.us-foot { margin-top: 16px; text-align: center; }
+
+.us-stepper { display: flex; align-items: stretch; gap: 0; width: max-content; border: 1px solid #e5e5e5; border-radius: 8px; overflow: hidden; }
+.us-stepper button {
+  width: 48px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #171717;
+  transition: background-color 140ms ease-out;
+}
+.us-stepper button:hover { background: #f5f5f4; }
+.us-stepper button:disabled { color: #a8a29e; cursor: default; }
+.us-stepper output {
+  min-width: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-left: 1px solid #e5e5e5;
+  border-right: 1px solid #e5e5e5;
+}
+
+.us-cta {
+  margin-top: 24px;
+  height: 52px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.us-cta:hover { background: #000; }
+.us-cta:active { transform: scale(0.97); }
+.us-cta[data-pressed="true"] { background: #155e75; }
+
+.us-swatch:focus-visible, .us-stepper button:focus-visible, .us-cta:focus-visible {
+  outline: 2px solid #155e75;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .us-in { animation: none; }
+}
