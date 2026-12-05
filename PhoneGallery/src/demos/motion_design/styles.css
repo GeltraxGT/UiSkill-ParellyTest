@@ -1,0 +1,186 @@
+/* motion_design: motion as the design.
+   Ease-out cubic-bezier(0.23, 1, 0.32, 1) for entrances, ease-in-out for the
+   ambient float, 140ms press feedback. Transform and opacity only.
+   Stagger 60ms, one focal point at a time, pause control on ambient motion. */
+
+.md-screen {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  color: #171717;
+}
+
+/* ---- Dark panel: the stage ---- */
+.md-panel {
+  flex: none;
+  background: #155e75;
+  color: #fff;
+  padding: 12px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: md-panel-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+@keyframes md-panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.md-motion-bar {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.md-motion-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #cffafe;
+  border-radius: 8px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.md-motion-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.md-motion-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* Entrance: bottle scales 0.94 with opacity 0, then the float takes over. */
+.md-bottle-enter { animation: md-bottle-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 60ms both; }
+@keyframes md-bottle-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+.md-bottle-float { animation: md-float 4s ease-in-out infinite; }
+@keyframes md-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.md-paused .md-bottle-float { animation-play-state: paused; }
+
+/* Colour crossfade: the bottle fades through the change, 250ms. */
+.md-bottle-swap { animation: md-swap-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes md-swap-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.md-name {
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-align: center;
+  margin: 20px 0 8px;
+}
+.md-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+.md-price s { font-size: 16px; font-weight: 400; color: #a5f3fc; }
+.md-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #cffafe;
+}
+.md-rating svg { color: #fde68a; }
+
+.md-stagger-1 { animation: md-rise-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both; }
+.md-stagger-2 { animation: md-rise-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 180ms both; }
+.md-stagger-3 { animation: md-rise-in 250ms cubic-bezier(0.23, 1, 0.32, 1) 240ms both; }
+@keyframes md-rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Light sheet: slides up over the panel ---- */
+.md-sheet {
+  flex: 1;
+  margin-top: -24px;
+  border-radius: 24px 24px 0 0;
+  background: #fffdf8;
+  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.14);
+  padding: 24px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+.md-blurb { font-size: 17px; line-height: 1.6; margin: 0; text-wrap: pretty; }
+
+.md-colors { border: none; margin: 0; padding: 0; }
+.md-colors legend { font-size: 14px; font-weight: 600; padding: 0; margin-bottom: 10px; }
+.md-swatches { display: flex; gap: 12px; }
+.md-swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  outline: 2px solid #e5e5e5;
+  outline-offset: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  transition: outline-color 150ms ease, transform 140ms ease;
+}
+.md-swatch:focus-visible { outline: 2px solid #155e75; outline-offset: 3px; }
+.md-swatch:active { transform: scale(0.96); }
+.md-swatch-selected { outline-color: #155e75; }
+
+.md-cta {
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: #155e75;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 150ms ease, transform 140ms ease;
+}
+.md-cta:hover { background: #0e7490; }
+.md-cta:focus-visible { outline: 2px solid #155e75; outline-offset: 2px; }
+.md-cta:active { transform: scale(0.97); }
+.md-status { min-height: 20px; font-size: 14px; color: #155e75; margin: -12px 0 0; }
+
+/* Reduced motion: Tier 1 removed, Tier 2 becomes a 200ms fade. */
+@media (prefers-reduced-motion: reduce) {
+  .md-bottle-float { animation: none; }
+  .md-panel, .md-bottle-enter, .md-bottle-swap,
+  .md-stagger-1, .md-stagger-2, .md-stagger-3 {
+    animation-duration: 200ms;
+    animation-delay: 0ms;
+  }
+  .md-bottle-enter, .md-stagger-1, .md-stagger-2, .md-stagger-3 { transform: none; }
+}

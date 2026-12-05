@@ -1,5 +1,5 @@
 export const meta = {
   id: 'local-prototyper-ui',
   name: 'local-prototyper-ui',
-  note: 'Demo coming soon.',
+  note: 'Base UI primitives, copy-paste components, accessible by default.',
 }
