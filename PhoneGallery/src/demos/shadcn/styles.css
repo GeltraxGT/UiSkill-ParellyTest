@@ -1,0 +1,174 @@
+/* shadcn/ui semantic tokens, local to this demo. */
+.sc-demo {
+  --sc-background: #ffffff;
+  --sc-foreground: #09090b;
+  --sc-muted: #71717a;
+  --sc-muted-bg: #f4f4f5;
+  --sc-border: #e4e4e7;
+  --sc-primary: #18181b;
+  --sc-primary-fg: #fafafa;
+  --sc-radius: 10px;
+  min-height: 100%;
+  background: #fafafa;
+  color: var(--sc-foreground);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: sc-in 250ms var(--ease-out) both;
+}
+
+@keyframes sc-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Card: full composition, one 1px border, radius from the token. */
+.sc-card {
+  background: var(--sc-background);
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius);
+  overflow: hidden;
+}
+
+.sc-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 20px 0;
+}
+
+.sc-badges { display: flex; gap: 8px; }
+
+.sc-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-badge-secondary { background: var(--sc-muted-bg); color: var(--sc-foreground); }
+.sc-badge-outline { background: transparent; border: 1px solid var(--sc-border); color: var(--sc-muted); }
+
+.sc-card-title {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sc-card-description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sc-muted);
+  margin: 0;
+}
+
+.sc-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.sc-art {
+  display: flex;
+  justify-content: center;
+  background: var(--sc-muted-bg);
+  border-radius: calc(var(--sc-radius) - 2px);
+  padding: 20px 0 16px;
+}
+
+.sc-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.sc-price { font-size: 24px; font-weight: 800; }
+.sc-price-was { font-size: 14px; color: var(--sc-muted); }
+
+.sc-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--sc-muted);
+}
+
+.sc-blurb { font-size: 14px; line-height: 1.55; color: var(--sc-muted); margin: 0; }
+
+.sc-field { display: flex; flex-direction: column; gap: 8px; }
+
+.sc-label { font-size: 14px; font-weight: 600; }
+
+/* ToggleGroup: option set, 44px targets, pressed state from the token. */
+.sc-toggle-group { display: flex; gap: 8px; }
+
+.sc-toggle-item {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--sc-border);
+  border-radius: 999px;
+  background: var(--sc-background);
+  cursor: pointer;
+  transition: transform 140ms ease-out, border-color 140ms ease-out;
+}
+
+.sc-toggle-item:active { transform: scale(0.97); }
+
+.sc-toggle-item-on { border-color: var(--sc-foreground); border-width: 2px; }
+.sc-toggle-item:focus-visible { outline: 2px solid var(--sc-foreground); outline-offset: 2px; }
+
+.sc-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.sc-separator { height: 1px; background: var(--sc-border); }
+
+.sc-card-footer { padding: 16px 20px 20px; }
+
+/* Button: primary variant, icon via data-icon, no sizing class on it. */
+.sc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: calc(var(--sc-radius) - 2px);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+
+.sc-btn svg { width: 16px; height: 16px; }
+
+.sc-btn-primary { background: var(--sc-primary); color: var(--sc-primary-fg); border: 1px solid var(--sc-primary); }
+.sc-btn-primary:active { transform: scale(0.97); }
+.sc-btn-primary:focus-visible { outline: 2px solid var(--sc-foreground); outline-offset: 2px; }
+
+.sc-add { width: 100%; }
+
+.sc-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sc-muted);
+  text-align: center;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-demo { animation: none; }
+}

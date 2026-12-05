@@ -1,0 +1,141 @@
+.bv-demo {
+  min-height: 100%;
+  background: #fffdf8;
+  color: #171717;
+  padding: 20px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: bv-in 250ms var(--ease-out) both;
+}
+
+@keyframes bv-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Hero: the bottle on a cold-teal field, editorial serif name. */
+.bv-hero {
+  background: linear-gradient(180deg, #0e7490 0%, #155e75 100%);
+  border-radius: 16px;
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.bv-hero-art {
+  margin-bottom: 16px;
+  animation: bv-rise 250ms var(--ease-out) 60ms both;
+}
+
+@keyframes bv-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bv-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.bv-tag {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #cffafe;
+  margin: 0 0 16px;
+}
+
+.bv-price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin: 0 0 16px;
+}
+
+.bv-price-now { font-size: 24px; font-weight: 800; }
+.bv-price-was { font-size: 15px; color: #cffafe; }
+
+.bv-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: #cffafe;
+}
+
+.bv-cta {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #155e75;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 140ms ease-out;
+}
+
+.bv-cta:active { transform: scale(0.97); }
+.bv-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.bv-blurb {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #cffafe;
+  margin: 16px 0 0;
+}
+
+/* Reference board: three principles, each with its own visual tile. */
+.bv-refs h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+.bv-refs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bv-refs li { display: flex; gap: 12px; align-items: flex-start; }
+
+.bv-swatch {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+.bv-refs li strong { display: block; font-size: 15px; margin-bottom: 2px; }
+.bv-refs li p { font-size: 14px; line-height: 1.5; color: #595959; margin: 0; }
+
+.bv-source {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #737373;
+  margin: 16px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bv-demo, .bv-hero-art { animation: none; }
+}

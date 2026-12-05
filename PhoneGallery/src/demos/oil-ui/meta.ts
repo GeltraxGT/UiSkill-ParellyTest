@@ -1,5 +1,5 @@
 export const meta = {
   id: 'oil-ui',
   name: 'oil-ui',
-  note: 'Demo coming soon.',
+  note: 'One dark moment — the bottle is the hero, everything else recedes.',
 }

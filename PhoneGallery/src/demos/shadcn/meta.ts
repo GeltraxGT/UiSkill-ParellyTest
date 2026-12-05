@@ -1,5 +1,5 @@
 export const meta = {
   id: 'shadcn',
   name: 'shadcn',
-  note: 'Demo coming soon.',
+  note: 'Card, Badge, ToggleGroup — shadcn/ui composition on semantic tokens.',
 }

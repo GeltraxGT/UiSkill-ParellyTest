@@ -1,0 +1,113 @@
+.oil-demo {
+  min-height: 100%;
+  background: linear-gradient(180deg, #083344 0%, #155e75 68%, #0e7490 100%);
+  color: #fff;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: oil-in 250ms var(--ease-out) both;
+}
+
+@keyframes oil-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.oil-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.oil-word {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+}
+
+.oil-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cffafe;
+}
+
+/* The one authored moment: the bottle rises into view. */
+.oil-art {
+  margin: 24px 0 28px;
+  animation: oil-rise 300ms var(--ease-out) 80ms both;
+}
+
+@keyframes oil-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.oil-name {
+  font-size: 34px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  margin: 0 0 8px;
+  animation: oil-fade 250ms var(--ease-out) 160ms both;
+}
+
+.oil-tag {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #cffafe;
+  margin: 0 0 24px;
+  animation: oil-fade 250ms var(--ease-out) 200ms both;
+}
+
+@keyframes oil-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.oil-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+.oil-price-now { font-size: 30px; font-weight: 800; }
+.oil-price-was { font-size: 16px; color: #cffafe; }
+
+/* The single action. Everything else on the screen is quiet. */
+.oil-cta {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #083344;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 140ms ease-out;
+}
+
+.oil-cta:active { transform: scale(0.97); }
+.oil-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.oil-ship {
+  font-size: 13px;
+  color: #cffafe;
+  margin: 14px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oil-demo, .oil-art, .oil-name, .oil-tag { animation: none; }
+}
