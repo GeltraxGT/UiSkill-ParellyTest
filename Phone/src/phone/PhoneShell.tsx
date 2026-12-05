@@ -26,6 +26,7 @@ export function PhoneShell({ children }: { children: ReactNode }) {
       <img className="phone-frame" src="/phone/iphone-frame.png" alt="" aria-hidden="true" />
       <div className="phone-screen" ref={screenRef}>
         <div className="phone-screen-inner" style={{ transform: `scale(${scale})` }}>
+          <div className="phone-camera" aria-hidden="true" />
           <div className="ios-status" aria-hidden="true">
             <span>9:41</span>
             <span className="ios-icons">

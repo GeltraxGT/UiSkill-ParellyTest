@@ -26,6 +26,7 @@ function Shell() {
     <div className="stage">
       <p className="stage-title">Aqua — Water Bottle Shop</p>
       <p className="stage-sub">Running inside a real iPhone 13 Pro frame · 390 × 844</p>
+      <a className="stage-link" href="http://localhost:5174">See all 21 skill designs →</a>
       <PhoneShell>
         <div className="screen-scroll">
           {screen.name === 'home' && <HomeScreen go={go} />}
