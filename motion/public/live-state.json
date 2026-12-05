@@ -4,39 +4,39 @@
       "color": "#2563eb",
       "id": "motion-a",
       "name": "Motion A",
-      "next": "Aqueduct drift",
-      "phase": "moving",
-      "task": "Building",
+      "next": "Checker review",
+      "phase": "done",
+      "task": "Aqueduct drift done",
       "x": 0.25,
-      "y": 0.3
-    },
-    {
-      "color": "#16a34a",
-      "id": "motion-b",
-      "name": "Motion B",
-      "next": "Colonnade marquee",
-      "phase": "moving",
-      "task": "Building",
-      "x": 0.75,
       "y": 0.3
     },
     {
       "color": "#9333ea",
       "id": "motion-c",
       "name": "Motion C",
-      "next": "Athena reveal",
-      "phase": "moving",
-      "task": "Building",
+      "next": "Checker review",
+      "phase": "done",
+      "task": "Athena reveal done",
       "x": 0.25,
       "y": 0.7
+    },
+    {
+      "color": "#16a34a",
+      "id": "motion-b",
+      "name": "Motion B",
+      "next": "Checker review",
+      "phase": "done",
+      "task": "Colonnade marquee done",
+      "x": 0.75,
+      "y": 0.3
     },
     {
       "color": "#ea580c",
       "id": "motion-d",
       "name": "Motion D",
-      "next": "Colosseum zoom",
-      "phase": "moving",
-      "task": "Building",
+      "next": "Checker review",
+      "phase": "done",
+      "task": "Colosseum zoom done",
       "x": 0.75,
       "y": 0.7
     }
@@ -53,10 +53,58 @@
       "kind": "info",
       "text": "Build started — 4 motion builders working in parallel.",
       "time": "15:01"
+    },
+    {
+      "time": "15:01",
+      "agent": "Motion B",
+      "text": "Motion B started — colonnade marquee",
+      "kind": "info"
+    },
+    {
+      "time": "15:01",
+      "agent": "Motion C",
+      "text": "Motion C started — athena reveal",
+      "kind": "info"
+    },
+    {
+      "time": "15:01",
+      "agent": "Motion A",
+      "text": "Motion A started — aqueduct drift",
+      "kind": "info"
+    },
+    {
+      "time": "15:02",
+      "agent": "Motion D",
+      "text": "Motion D started — colosseum zoom",
+      "kind": "info"
+    },
+    {
+      "time": "15:02",
+      "agent": "Motion A",
+      "text": "Aqueduct drift done",
+      "kind": "done"
+    },
+    {
+      "time": "15:02",
+      "agent": "Motion C",
+      "text": "Athena reveal done",
+      "kind": "done"
+    },
+    {
+      "time": "15:02",
+      "agent": "Motion B",
+      "text": "Colonnade marquee done",
+      "kind": "done"
+    },
+    {
+      "time": "15:03",
+      "agent": "Motion D",
+      "text": "Colosseum zoom done",
+      "kind": "done"
     }
   ],
   "note": "4 motion builders working in parallel.",
   "status": "building",
-  "updatedAt": "2026-12-05T09:31:07.338Z",
-  "version": 2
+  "updatedAt": "2026-12-05T09:33:13.768Z",
+  "version": 14
 }

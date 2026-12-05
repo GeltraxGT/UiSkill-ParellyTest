@@ -1,0 +1,145 @@
+.ath {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  background: #171717;
+  color: #ffffff;
+}
+
+.ath-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ath-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  clip-path: inset(0 0 0% 0);
+  animation: ath-reveal 800ms var(--ease-out) both;
+}
+
+@keyframes ath-reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+.ath-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.72) 0%,
+    rgba(0, 0, 0, 0.25) 55%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.ath-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 48px 24px;
+  transform: scale(0.96);
+  opacity: 0;
+  animation: ath-content-in 250ms var(--ease-out) both;
+}
+
+@keyframes ath-content-in {
+  from {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ath-title {
+  margin: 0;
+  font-size: clamp(56px, 14vw, 160px);
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.ath-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: ath-letter 250ms var(--ease-out) both;
+}
+
+@keyframes ath-letter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ath-lede {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #f5f5f5;
+  max-width: 480px;
+  opacity: 0;
+  animation: ath-fade-in 250ms var(--ease-out) 600ms both;
+}
+
+.ath-credit {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4d4d4;
+  opacity: 0;
+  animation: ath-fade-in 250ms var(--ease-out) 700ms both;
+}
+
+@keyframes ath-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ath-img,
+  .ath-content,
+  .ath-letter,
+  .ath-lede,
+  .ath-credit {
+    animation: none;
+  }
+  .ath-img {
+    clip-path: inset(0 0 0% 0);
+  }
+  .ath-content,
+  .ath-letter,
+  .ath-lede,
+  .ath-credit {
+    opacity: 1;
+    transform: none;
+  }
+}
