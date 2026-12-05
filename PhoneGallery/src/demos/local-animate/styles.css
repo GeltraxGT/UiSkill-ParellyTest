@@ -1,0 +1,40 @@
+/* local-animate — Emil Kowalski's build sequence, applied.
+   Gate: occasional screen, standard animation allowed. Purpose per move:
+   feedback (press), spatial consistency (bottle rises from the stage),
+   state indication (idle to added). CSS animation for the predetermined
+   mount, CSS transitions for triggered changes. Transform and opacity
+   only, --ease-out token, entrance 250ms, stagger 60ms, press 140ms.
+   Hover is gated to fine pointers. */
+.an { min-height: 100%; background: #fffdf8; color: #171717; display: flex; flex-direction: column; }
+
+.an-stage { background: #0c4a6e; color: #fff; padding: 28px 20px 24px; display: flex; flex-direction: column; align-items: center; }
+.an-bottle { animation: an-in 250ms var(--ease-out) both; }
+.an-name { font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; margin: 16px 0 4px; animation: an-in 250ms var(--ease-out) 60ms both; }
+.an-tagline { font-size: 15px; line-height: 1.4; color: #bae6fd; margin: 0; animation: an-in 250ms var(--ease-out) 120ms both; }
+@keyframes an-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+.an-body { padding: 20px 20px 28px; display: flex; flex-direction: column; }
+.an-rating { display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; color: #404040; margin: 0 0 8px; animation: an-in 250ms var(--ease-out) 180ms both; }
+.an-blurb { font-size: 17px; line-height: 1.5; color: #404040; margin: 0 0 12px; animation: an-in 250ms var(--ease-out) 180ms both; }
+.an-price { display: flex; align-items: baseline; gap: 8px; font-size: 28px; font-weight: 800; margin: 0 0 20px; animation: an-in 250ms var(--ease-out) 240ms both; }
+.an-price s { font-size: 16px; font-weight: 400; color: #595959; }
+
+.an-colors { margin-bottom: 20px; animation: an-in 250ms var(--ease-out) 300ms both; }
+.an-colors-label { display: block; font-size: 13px; font-weight: 600; color: #595959; margin-bottom: 10px; }
+.an-swatches { display: flex; gap: 12px; }
+.an-swatch { width: 44px; height: 44px; border-radius: 999px; border: 2px solid transparent; outline: 2px solid transparent; outline-offset: 2px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; transition: outline-color 200ms ease-in-out, transform 140ms var(--ease-out); }
+.an-swatch[aria-pressed="true"] { outline-color: #155e75; }
+.an-swatch:focus-visible { outline-color: #0e7490; }
+
+.an-cta { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; width: 100%; border: none; border-radius: 12px; background: #155e75; color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; transition: transform 140ms var(--ease-out), background-color 150ms ease, opacity 150ms ease; animation: an-in 250ms var(--ease-out) 360ms both; }
+.an-cta:active { transform: scale(0.97); }
+.an-cta:focus-visible { outline: 2px solid #0e7490; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .an-cta:hover { background: #0e7490; }
+  .an-swatch:hover { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-bottle, .an-name, .an-tagline, .an-rating, .an-blurb, .an-price, .an-colors, .an-cta { animation: an-fade 150ms ease both; }
+  @keyframes an-fade { from { opacity: 0; } to { opacity: 1; } }
+}

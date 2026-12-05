@@ -1,5 +1,5 @@
 export const meta = {
   id: 'local-accessible-animation',
   name: 'local-accessible-animation',
-  note: 'Demo coming soon.',
+  note: 'Tiered motion: a real Reduce motion switch previews the reduced path.',
 }

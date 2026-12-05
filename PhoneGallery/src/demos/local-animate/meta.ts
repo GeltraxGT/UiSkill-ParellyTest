@@ -1,5 +1,5 @@
 export const meta = {
   id: 'local-animate',
   name: 'local-animate',
-  note: 'Demo coming soon.',
+  note: 'Every move earns its place: staggered entrance, press feedback, state change.',
 }
