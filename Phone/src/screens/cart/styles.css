@@ -1,0 +1,134 @@
+/* Cart + Checkout — Aqua shop. HIG type scale: Title 2 22, body 17,
+   subhead 15, footnote 13, caption 11. Paper #fffdf8, ink #171717,
+   secondary #595959 (6.9:1), aqua-deep #155e75 (7.2:1 on paper). */
+
+.ck-screen {
+  padding: 20px 16px 32px;
+  animation: ck-in 250ms var(--ease-out) both;
+  transform-origin: top center;
+}
+
+@keyframes ck-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ck-screen h1 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.ck-screen h2 { font-size: 17px; line-height: 22px; font-weight: 600; margin: 24px 0 12px; }
+.ck-screen p { margin: 0; }
+.ck-num { font-variant-numeric: tabular-nums; }
+
+/* Header */
+.ck-head { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.ck-head h1 { flex: 1; }
+.ck-count { color: #595959; font-weight: 600; }
+.ck-back {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; margin-left: -10px;
+  background: none; border: none; border-radius: 999px;
+  color: var(--aqua-deep); cursor: pointer;
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ck-back:active { transform: scale(0.97); background: #f0f0f0; }
+.ck-back:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 2px; }
+
+/* Empty state */
+.ck-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 24px 0; gap: 8px; }
+.ck-empty h1 { margin-top: 8px; }
+.ck-empty p { font-size: 15px; line-height: 20px; color: #595959; }
+
+/* Line items — grouped list rows, succinct text */
+.ck-items { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ck-item {
+  display: flex; gap: 12px; padding: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+}
+.ck-thumb {
+  flex: none; width: 72px; display: flex; align-items: center; justify-content: center;
+  background: #fafaf9; border: 1px solid var(--line); border-radius: 12px;
+}
+.ck-item-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.ck-item-top { display: flex; justify-content: space-between; gap: 12px; }
+.ck-item-name { font-size: 17px; line-height: 22px; font-weight: 600; }
+.ck-item-variant { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; color: #595959; margin-top: 2px; }
+.ck-swatch { width: 12px; height: 12px; border-radius: 999px; border: 1px solid rgba(0, 0, 0, 0.15); flex: none; }
+.ck-item-unit { font-size: 13px; line-height: 18px; color: #595959; margin-top: 2px; }
+.ck-item-total { font-size: 17px; line-height: 22px; font-weight: 700; flex: none; }
+.ck-item-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+/* Stepper keys: the verbatim OpenSourceUI control renders 40x36 keys in a
+   44px container. Grow the container to 52px so the stretched keys are
+   44px tall, and widen the keys to 44px. Wrapper only — the component
+   internals stay verbatim. */
+.ck-stepper-wrap [data-slot="quantity-stepper-button"] { height: 52px; }
+.ck-stepper-wrap [data-slot="quantity-stepper-button"] > button { width: 44px; }
+.ck-remove {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex: none;
+  background: none; border: none; border-radius: 12px;
+  color: #dc2626; cursor: pointer;
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.ck-remove:active { transform: scale(0.97); background: #fef2f2; }
+.ck-remove:focus-visible { outline: 2px solid #dc2626; outline-offset: 2px; }
+
+/* Summary card */
+.ck-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.ck-summary { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ck-sum-row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; line-height: 20px; }
+.ck-sum-row span:first-child { color: #595959; }
+.ck-sum-line { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; color: #595959; }
+.ck-sum-total { border-top: 1px solid var(--line); padding-top: 12px; font-size: 17px; line-height: 22px; font-weight: 700; }
+.ck-sum-total span:first-child { color: var(--ink); }
+.ck-ship-note { font-size: 13px; line-height: 18px; color: var(--aqua-deep); }
+
+/* Mock note */
+.ck-mock {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 16px; padding: 12px;
+  background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 12px;
+  font-size: 13px; line-height: 18px; color: #0c4a6e;
+}
+.ck-mock svg { flex: none; margin-top: 1px; }
+
+/* Form — shadcn-style fields: rounded-lg, hairline border, darker border
+   on focus, no coloured ring */
+.ck-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.ck-field-row { display: flex; gap: 12px; }
+.ck-field-row .ck-field { flex: 1; min-width: 0; }
+.ck-field label { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink); }
+.ck-field input {
+  width: 100%; height: 48px; padding: 0 12px;
+  font: inherit; font-size: 16px; color: var(--ink);
+  background: #fff; border: 1px solid #d4d4d4; border-radius: 12px;
+  transition: border-color 140ms var(--ease-out);
+}
+.ck-field input::placeholder { color: #595959; }
+.ck-field input:focus { outline: none; border-color: var(--ink); }
+.ck-field input:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 2px; }
+.ck-field input[aria-invalid="true"] { border-color: #dc2626; }
+.ck-error { font-size: 13px; line-height: 18px; color: #dc2626; }
+
+/* CTAs — one prominent action per view. Astryx Button is the primary
+   action; the class lifts its 36px height to the 44pt HIG default. */
+.ck-cta { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.ck-ax-primary { min-height: 48px; }
+.ck-link {
+  min-height: 44px; background: none; border: none; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--aqua-deep);
+  transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+.ck-link:active { transform: scale(0.97); opacity: 0.7; }
+.ck-link:focus-visible { outline: 2px solid var(--aqua-deep); outline-offset: 2px; border-radius: 8px; }
+
+/* Order placed */
+.ck-placed { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 24px 0; gap: 8px; }
+.ck-placed h1 { margin-top: 8px; }
+.ck-placed-no { font-size: 15px; line-height: 20px; color: #595959; }
+.ck-placed-no span { font-weight: 700; color: var(--ink); }
+.ck-placed-thanks { font-size: 17px; line-height: 22px; }
+.ck-placed .ck-cta { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ck-screen { animation: none; }
+}
