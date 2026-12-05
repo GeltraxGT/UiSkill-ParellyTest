@@ -1,1 +1,62 @@
-{"agents":[{"color":"#2563eb","id":"motion-a","name":"Motion A","next":"Aqueduct drift","phase":"idle","task":"Waiting for start","x":0.25,"y":0.3},{"color":"#16a34a","id":"motion-b","name":"Motion B","next":"Colonnade marquee","phase":"idle","task":"Waiting for start","x":0.75,"y":0.3},{"color":"#9333ea","id":"motion-c","name":"Motion C","next":"Athena reveal","phase":"idle","task":"Waiting for start","x":0.25,"y":0.7},{"color":"#ea580c","id":"motion-d","name":"Motion D","next":"Colosseum zoom","phase":"idle","task":"Waiting for start","x":0.75,"y":0.7}],"events":[{"agent":"Jelly","kind":"info","text":"Motion project created — blank page, fixed watcher, 4 pieces planned. Waiting for start.","time":"14:57"}],"note":"Blank page. Waiting for you to say start — then the agents build the motion pieces live.","status":"waiting","updatedAt":"2026-12-05T09:27:00.000Z","version":1}
+{
+  "agents": [
+    {
+      "color": "#2563eb",
+      "id": "motion-a",
+      "name": "Motion A",
+      "next": "Aqueduct drift",
+      "phase": "moving",
+      "task": "Building",
+      "x": 0.25,
+      "y": 0.3
+    },
+    {
+      "color": "#16a34a",
+      "id": "motion-b",
+      "name": "Motion B",
+      "next": "Colonnade marquee",
+      "phase": "moving",
+      "task": "Building",
+      "x": 0.75,
+      "y": 0.3
+    },
+    {
+      "color": "#9333ea",
+      "id": "motion-c",
+      "name": "Motion C",
+      "next": "Athena reveal",
+      "phase": "moving",
+      "task": "Building",
+      "x": 0.25,
+      "y": 0.7
+    },
+    {
+      "color": "#ea580c",
+      "id": "motion-d",
+      "name": "Motion D",
+      "next": "Colosseum zoom",
+      "phase": "moving",
+      "task": "Building",
+      "x": 0.75,
+      "y": 0.7
+    }
+  ],
+  "events": [
+    {
+      "agent": "Jelly",
+      "kind": "info",
+      "text": "Motion project created — blank page, fixed watcher, 4 pieces planned. Waiting for start.",
+      "time": "14:57"
+    },
+    {
+      "agent": "Jelly",
+      "kind": "info",
+      "text": "Build started — 4 motion builders working in parallel.",
+      "time": "15:01"
+    }
+  ],
+  "note": "4 motion builders working in parallel.",
+  "status": "building",
+  "updatedAt": "2026-12-05T09:31:07.338Z",
+  "version": 2
+}
