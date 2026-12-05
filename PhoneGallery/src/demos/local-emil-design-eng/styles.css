@@ -1,0 +1,134 @@
+/* Emil demo — dark, one headline, press feedback everywhere, custom curves.
+   --em-ease-out is Emil's strong ease-out; entrances start at scale 0.95. */
+.em-screen {
+  --em-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+  color: #f5f5f4;
+}
+.em-screen > * {
+  animation: em-enter 250ms var(--em-ease-out) both;
+}
+.em-screen > *:nth-child(1) { animation-delay: 0ms; }
+.em-screen > *:nth-child(2) { animation-delay: 50ms; }
+.em-screen > *:nth-child(3) { animation-delay: 100ms; }
+.em-screen > *:nth-child(4) { animation-delay: 150ms; }
+@keyframes em-enter {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.em-topbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+}
+.em-wordmark { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+.em-topbar-spacer { width: 44px; height: 44px; }
+.em-icon-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  color: #f5f5f4;
+  cursor: pointer;
+  transition: transform 160ms var(--em-ease-out), background-color 160ms var(--em-ease-out);
+}
+.em-icon-btn:active { transform: scale(0.97); background: rgba(255, 255, 255, 0.08); }
+.em-icon-btn:focus-visible { outline: 2px solid #f5f5f4; outline-offset: 2px; }
+
+.em-stage {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 8px;
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(255, 255, 255, 0.07), transparent 70%);
+}
+
+.em-body { padding: 16px 24px 8px; }
+.em-name {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.em-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #a1a1aa;
+  margin: 8px 0 0;
+}
+.em-rating svg { color: #fbbf24; }
+.em-price { display: flex; align-items: baseline; gap: 10px; margin: 16px 0 0; }
+.em-price-now { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.em-price-was { font-size: 16px; color: #a1a1aa; text-decoration: line-through; }
+.em-blurb { font-size: 15px; line-height: 1.6; color: #a1a1aa; margin: 12px 0 0; }
+
+.em-colors { display: flex; align-items: center; gap: 4px; margin: 20px 0 0; }
+.em-dot-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 160ms var(--em-ease-out);
+}
+.em-dot-btn:active { transform: scale(0.97); }
+.em-dot-btn:focus-visible { outline: 2px solid #f5f5f4; outline-offset: 2px; }
+.em-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  transition: box-shadow 160ms var(--em-ease-out);
+}
+.em-dot-btn[aria-pressed="true"] .em-dot { box-shadow: 0 0 0 2px #0a0a0a, 0 0 0 4px #f5f5f4; }
+.em-color-name { font-size: 14px; color: #a1a1aa; margin-left: 8px; }
+
+.em-cta-bar {
+  margin-top: auto;
+  padding: 16px 24px 24px;
+}
+.em-cta {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: #f5f5f4;
+  color: #0a0a0a;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms var(--em-ease-out);
+}
+.em-cta:active { transform: scale(0.97); }
+.em-cta:focus-visible { outline: 2px solid #f5f5f4; outline-offset: 2px; }
+.em-cta-content {
+  display: inline-block;
+  animation: em-cta-swap 200ms ease both;
+}
+.em-cta-content svg { vertical-align: -3px; }
+@keyframes em-cta-swap {
+  from { opacity: 0.7; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .em-screen > * { animation: none; }
+  .em-cta-content { animation: none; }
+}

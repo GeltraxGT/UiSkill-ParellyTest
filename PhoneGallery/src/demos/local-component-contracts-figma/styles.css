@@ -1,0 +1,132 @@
+/* Figma contracts demo — tokens first, components bound to them.
+   Primitive -> semantic -> component, exactly as contract.json declares. */
+.fc-canvas {
+  --fc-aqua-500: #0e7490;
+  --fc-aqua-700: #155e75;
+  --fc-aqua-soft: #e6f4f8;
+  --fc-ink: #171717;
+  --fc-paper: #ffffff;
+  --fc-canvas: #ededed;
+  --fc-gray-500: #737373;
+  --fc-gray-600: #595959;
+  --fc-line: #d9d9d9;
+  --fc-action: var(--fc-aqua-500);
+  --fc-action-hover: var(--fc-aqua-700);
+  --fc-text: var(--fc-ink);
+  --fc-text-2: var(--fc-gray-600);
+  --fc-text-3: var(--fc-gray-500);
+  --fc-surface-frame: var(--fc-paper);
+  --fc-surface-brand: var(--fc-aqua-soft);
+  --fc-border: var(--fc-line);
+  --fc-radius-md: 12px;
+  --fc-radius-sm: 8px;
+  --fc-space-3: 12px;
+  --fc-space-4: 16px;
+  --fc-space-6: 24px;
+
+  min-height: 100%;
+  background: var(--fc-canvas);
+  color: var(--fc-text);
+  padding: var(--fc-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-space-4);
+  animation: fc-in 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes fc-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fc-frame {
+  background: var(--fc-surface-frame);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius-md);
+  overflow: hidden;
+}
+.fc-frame-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: var(--fc-space-3) var(--fc-space-4);
+  border-bottom: 1px solid var(--fc-border);
+}
+.fc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--fc-text-2);
+}
+.fc-variant {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--fc-text-3);
+}
+
+.fc-hero {
+  background: var(--fc-surface-brand);
+  display: flex;
+  justify-content: center;
+  padding: var(--fc-space-6) 0 var(--fc-space-4);
+}
+.fc-body { padding: var(--fc-space-4); }
+.fc-name { font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+.fc-meta { font-size: 13px; line-height: 1.4; color: var(--fc-text-2); margin: 4px 0 0; }
+.fc-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--fc-text-2);
+  margin: 12px 0 0;
+}
+.fc-rating svg { color: #b45309; }
+.fc-price { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; }
+.fc-price-now { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+.fc-price-was { font-size: 15px; color: var(--fc-text-3); text-decoration: line-through; }
+.fc-save { font-size: 13px; font-weight: 700; color: var(--fc-action); }
+.fc-blurb { font-size: 15px; line-height: 1.55; color: var(--fc-text-2); margin: 12px 0 0; }
+
+.fc-cta {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border: none;
+  border-radius: var(--fc-radius-sm);
+  background: var(--fc-action);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, transform 140ms ease-out;
+}
+.fc-cta:hover { background: var(--fc-action-hover); }
+.fc-cta:active { transform: scale(0.97); }
+.fc-cta:focus-visible { outline: 2px solid var(--fc-action); outline-offset: 2px; }
+
+.fc-tokens {
+  background: var(--fc-surface-frame);
+  border: 1px solid var(--fc-border);
+  border-radius: var(--fc-radius-md);
+  padding: var(--fc-space-3) var(--fc-space-4);
+}
+.fc-tokens-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fc-text-2);
+  margin: 0 0 8px;
+}
+.fc-token-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fc-token-list li { display: flex; align-items: center; gap: 8px; }
+.fc-token-swatch { width: 16px; height: 16px; border-radius: 4px; flex: none; }
+.fc-token-radius { background: var(--fc-surface-brand); border: 1px solid var(--fc-action); border-radius: 8px; }
+.fc-token-space { background: repeating-linear-gradient(90deg, var(--fc-action) 0 4px, transparent 4px 8px); border-radius: 0; }
+.fc-token-value { margin-left: auto; color: var(--fc-text-3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-canvas { animation: none; }
+}
