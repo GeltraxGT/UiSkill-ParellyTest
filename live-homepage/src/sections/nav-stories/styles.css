@@ -1,0 +1,206 @@
+/* Nav + Stories. Apple HIG: Liquid Glass nav, segmented control, system type. */
+
+.ns-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 56px;
+  padding: 6px 20px;
+  background: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border-bottom: 1px solid rgb(0 0 0 / 0.08);
+}
+
+.ns-wordmark {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: 0.04em;
+  color: #171717;
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.ns-wordmark-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #595959;
+  margin-left: 8px;
+}
+
+.ns-wordmark-live::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+}
+
+.ns-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.ns-links a {
+  font-size: 17px;
+  line-height: 22px;
+  color: #171717;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 8px;
+  transition: background-color 140ms ease-out;
+}
+
+.ns-links a:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.ns-primary {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  color: #fff;
+  background: #0066cc;
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+
+.ns-primary:hover {
+  background: #0057ad;
+}
+
+.ns-primary:active {
+  transform: scale(0.97);
+}
+
+.ns-stories {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  animation: ns-enter 250ms ease-out;
+}
+
+@keyframes ns-enter {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ns-stories h2 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  margin: 0 0 4px;
+}
+
+.ns-lede {
+  font-size: 17px;
+  line-height: 22px;
+  color: #595959;
+  margin: 0 0 24px;
+}
+
+.ns-segments {
+  display: inline-flex;
+  width: 100%;
+  max-width: 420px;
+  padding: 2px;
+  gap: 2px;
+  background: #f2f2f7;
+  border-radius: 10px;
+  margin-bottom: 24px;
+}
+
+.ns-segments button {
+  flex: 1;
+  min-height: 40px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  color: #171717;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, box-shadow 140ms ease-out, transform 140ms ease-out;
+}
+
+.ns-segments button[aria-selected="true"] {
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.15);
+}
+
+.ns-segments button:active {
+  transform: scale(0.97);
+}
+
+.ns-story {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  align-items: start;
+  animation: ns-enter 250ms ease-out;
+}
+
+.ns-story-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.ns-story-text h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 25px;
+  margin: 0 0 8px;
+}
+
+.ns-story-text p {
+  font-size: 17px;
+  line-height: 22px;
+  color: #3d3d3d;
+  margin: 0 0 12px;
+}
+
+.ns-nav a:focus-visible,
+.ns-segments button:focus-visible {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .ns-nav { gap: 12px; padding: 6px 12px; }
+  .ns-links { display: none; }
+  .ns-story { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ns-stories,
+  .ns-story { animation: none; }
+  .ns-links a,
+  .ns-primary,
+  .ns-segments button { transition-duration: 0.01ms; }
+}
