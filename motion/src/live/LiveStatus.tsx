@@ -62,8 +62,10 @@ export function LiveStatus({ state }: { state: LiveState | null }) {
   const status = state?.status ?? 'waiting'
   const updatedAt = state ? Date.parse(state.updatedAt) : NaN
   const ageS = Number.isFinite(updatedAt) ? Math.max(0, Math.floor((now - updatedAt) / 1000)) : null
-  const stale = status === 'building' && ageS !== null && ageS * 1000 > STALE_MS
   const agents = state?.agents ?? []
+  const anyWorking = agents.some((a) => a.phase === 'moving' || a.phase === 'editing')
+  const stale = status === 'building' && anyWorking && ageS !== null && ageS * 1000 > STALE_MS
+  const allSettled = status === 'building' && agents.length > 0 && !anyWorking
 
   return (
     <div className="ls-bar" role="status" aria-label="Live build status">
@@ -100,9 +102,11 @@ export function LiveStatus({ state }: { state: LiveState | null }) {
       </div>
       {stale ? (
         <p className="ls-warning" role="alert">
-          No updates for {ageS}s — the watcher may be stuck. Check the terminal for
-          &lsquo;skipping pull&rsquo;.
+          No updates for {ageS}s while agents are still working — the build may be
+          paused between steps. Check the terminal for &lsquo;skipping pull&rsquo;.
         </p>
+      ) : allSettled ? (
+        <div className="ls-note">All agents done — waiting for the checker and final push.</div>
       ) : null}
     </div>
   )

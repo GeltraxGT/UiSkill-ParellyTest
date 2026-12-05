@@ -5,10 +5,31 @@
 .presence-bubble { position: absolute; top: 36px; left: 14px; display: flex; flex-direction: column; gap: 2px; background: #171717; color: #fff; font-size: 12px; line-height: 1.35; padding: 7px 10px; border-radius: 10px; max-width: 240px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); opacity: 1; transition: opacity 200ms var(--ease-out); }
 .presence-next { color: #c9c9c9; font-size: 11px; }
 .presence-status { position: fixed; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; background: #171717; color: #fff; font-size: 12px; padding: 8px 12px; border-radius: 999px; box-shadow: 0 4px 16px rgb(0 0 0 / 0.25); }
+
+/* A pointer never sits frozen. Idle and moving pointers bob gently. */
+@keyframes presence-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.presence-pointer--idle .presence-arrow,
+.presence-pointer--moving .presence-arrow { animation: presence-bob 2.4s ease-in-out infinite alternate; }
+
+/* Editing pointers spin a ring around the arrow and think in the bubble. */
+@keyframes presence-spin { to { transform: rotate(360deg); } }
+.presence-spin { position: absolute; top: -5px; left: -5px; width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgb(255 255 255 / 0.4); border-top-color: currentColor; animation: presence-spin 0.9s linear infinite; }
+.presence-dots { display: inline-flex; gap: 3px; align-items: center; margin-top: 2px; }
+.presence-dots span { width: 5px; height: 5px; border-radius: 50%; background: #fff; opacity: 0.3; animation: presence-dot-pulse 0.9s ease-in-out infinite; }
+.presence-dots span:nth-child(2) { animation-delay: 150ms; }
+.presence-dots span:nth-child(3) { animation-delay: 300ms; }
+@keyframes presence-dot-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* Done pointers settle: no bob, no spin, dots gone, a green check. */
+.presence-done { position: absolute; top: -7px; left: 15px; width: 16px; height: 16px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; box-shadow: 0 1px 3px rgb(0 0 0 / 0.35); }
 .presence-dot { width: 8px; height: 8px; border-radius: 50%; background: #888; }
 .presence-dot--building { background: #22c55e; }
 .presence-dot--done { background: #2563eb; }
 
 @media (prefers-reduced-motion: reduce) {
   .presence-bubble { transition-duration: 0.01ms; }
+  .presence-pointer--idle .presence-arrow,
+  .presence-pointer--moving .presence-arrow { animation: none; }
+  .presence-spin { animation: none; }
+  .presence-dots span { animation: none; opacity: 1; }
 }
