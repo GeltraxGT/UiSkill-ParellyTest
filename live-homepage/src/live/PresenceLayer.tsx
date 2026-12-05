@@ -10,6 +10,38 @@ interface ShownAgent extends LiveAgent {
 const POLL_MS = 500
 const LERP = 0.18
 
+/** One agent pointer. Exported so tests can render a single pointer without polling. */
+export function PresencePointer({ a }: { a: ShownAgent }) {
+  return (
+    <div
+      className={`presence-pointer presence-pointer--${a.phase}`}
+      style={{ transform: `translate3d(${a.cx * 100}vw, ${a.cy * 100}vh, 0)` }}
+    >
+      <svg className="presence-arrow" width="20" height="20" viewBox="0 0 20 20">
+        <path d="M2 1 L2 17 L6.5 12.5 L9.5 19 L12 17.8 L9 11.5 L15 11.5 Z" fill={a.color} stroke="#fff" strokeWidth="1" />
+      </svg>
+      {a.phase === 'editing' ? (
+        <span className="presence-spin" style={{ color: a.color }} aria-hidden="true" />
+      ) : null}
+      {a.phase === 'done' ? (
+        <span className="presence-done" aria-hidden="true">✓</span>
+      ) : null}
+      <span className="presence-name" style={{ background: a.color }}>{a.name}</span>
+      <span className="presence-bubble">
+        <span className="presence-task">{a.task}</span>
+        {a.phase === 'editing' ? (
+          <span className="presence-dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        ) : null}
+        {a.next ? <span className="presence-next">Next: {a.next}</span> : null}
+      </span>
+    </div>
+  )
+}
+
 export default function PresenceLayer() {
   const [agents, setAgents] = useState<ShownAgent[]>([])
   const [status, setStatus] = useState('')
@@ -82,20 +114,7 @@ export default function PresenceLayer() {
   return (
     <div className="presence" aria-hidden="true">
       {agents.map((a) => (
-        <div
-          key={a.id}
-          className="presence-pointer"
-          style={{ transform: `translate3d(${a.cx * 100}vw, ${a.cy * 100}vh, 0)` }}
-        >
-          <svg className="presence-arrow" width="20" height="20" viewBox="0 0 20 20">
-            <path d="M2 1 L2 17 L6.5 12.5 L9.5 19 L12 17.8 L9 11.5 L15 11.5 Z" fill={a.color} stroke="#fff" strokeWidth="1" />
-          </svg>
-          <span className="presence-name" style={{ background: a.color }}>{a.name}</span>
-          <span className="presence-bubble">
-            <span className="presence-task">{a.task}</span>
-            {a.next ? <span className="presence-next">Next: {a.next}</span> : null}
-          </span>
-        </div>
+        <PresencePointer key={a.id} a={a} />
       ))}
       <div className="presence-status">
         <span className={`presence-dot presence-dot--${status || 'waiting'}`} />

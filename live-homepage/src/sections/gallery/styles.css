@@ -24,3 +24,4 @@
 @media (prefers-reduced-motion: reduce) {
   .gl-card { animation: none; opacity: 1; transform: none; }
 }
+
